@@ -381,6 +381,8 @@ h2 { font-size:clamp(2.2rem,5vw,4.8rem); line-height:1.03; letter-spacing:-.025e
 .cart-line p,.cart-line button { font-size:.86rem }
 .cart-line button { justify-self:end; background:none; border:0; color:var(--orange-text); text-decoration:underline; min-height:34px }
 .cart-totals { display:grid; gap:5px; margin:15px 0 }
+.checkout-btn { width:100%; margin-top:6px }
+.checkout-btn[disabled] { opacity:.7; cursor:wait }
 .cart-totals div { display:flex; justify-content:space-between; gap:14px }
 .cart-totals dt,.cart-totals dd { margin:0 }
 .cart-message { color:#5a6070; font-size:.9rem }
@@ -1365,6 +1367,27 @@ const formatPrice = cents => money.format(cents / 100);
 const prices = {Classique:2490, 'Femme cintrée':2490, Oversize:2990};
 const sizesFor = fit => fit === 'Femme cintrée' ? ['XS','S','M','L','XL'] : sizes;
 const sizes = ['XS','S','M','L','XL','XXL'];
+const SHIPPING_SINGLE = 490;
+const PAY_API = 'https://le-tee-marseillais-paiement.onrender.com';
+async function startCheckout(button) {
+  const status = document.getElementById('checkout-status');
+  button.disabled = true;
+  const label = button.textContent;
+  button.textContent = 'Redirection vers le paiement…';
+  try {
+    const response = await fetch(PAY_API + '/api/checkout', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({items: cart.map(({key, fit, size, shade}) => ({key, fit, size, shade}))})
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.url) throw new Error(data.error || 'Paiement indisponible');
+    window.location.href = data.url;
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = label;
+    if (status) status.textContent = 'Le paiement est momentanément indisponible. Réessayez dans un instant ou écrivez à contact@leteemarseillais.fr.';
+  }
+}
 const storageKey = 'le-tee-marseillais.panier.v1';
 const modal = document.querySelector('#shop-dialog');
 const modalTitle = document.querySelector('#dialog-title');
@@ -1388,6 +1411,7 @@ function readCart() {
 }
 
 let cart = readCart();
+const checkoutResult = new URLSearchParams(location.search).get('commande');
 let toastTimer;
 
 function refreshCount() {
@@ -1475,7 +1499,8 @@ function showCart() {
   // Prix duo : chaque paire coûte 4,80 € de moins (45 € les 2 classiques ou femme, 55 € les 2 oversize, 50 € pour une paire mixte).
   const pairCount = Math.floor(cart.length / 2);
   const discount = pairCount * 480;
-  const total = subtotal - discount;
+  const shipping = cart.length >= 2 ? 0 : SHIPPING_SINGLE;
+  const total = subtotal - discount + shipping;
   const rows = cart.map((item, i) => `
     <li class="cart-line">
       <strong>${products[item.key].title}</strong><strong>${formatPrice(prices[item.fit])}</strong>
@@ -1487,10 +1512,13 @@ function showCart() {
     <dl class="cart-totals">
       <div><dt>Sous-total</dt><dd>${formatPrice(subtotal)}</dd></div>
       ${discount > 0 ? `<div><dt>Prix duo</dt><dd>−${formatPrice(discount)}</dd></div>` : ''}
-      <div><dt><strong>Total articles</strong></dt><dd><strong>${formatPrice(total)}</strong></dd></div>
+      <div><dt>Livraison</dt><dd>${shipping ? formatPrice(shipping) : 'Offerte'}</dd></div>
+      <div><dt><strong>Total</strong></dt><dd><strong>${formatPrice(total)}</strong></dd></div>
     </dl>
-    <p>${cart.length >= 2 ? 'Livraison offerte.' : 'Ajoutez un 2ᵉ tee : prix duo et livraison offerte.'}</p>
-    <p class="cart-message">Panier de démonstration. Le paiement est indisponible.</p>`;
+    ${cart.length < 2 ? '<p>Ajoutez un 2ᵉ tee : prix duo et livraison offerte.</p>' : ''}
+    <button class="pill black checkout-btn" type="button" data-checkout>Payer ${formatPrice(total)}</button>
+    <p class="cart-message" id="checkout-status" role="status">Paiement sécurisé par Stripe. Précommande : expédition sous 2 à 3 semaines.</p>`;
+  fetch(PAY_API + '/health').catch(() => {});
   showDialog('Votre panier', cart.length ? summary : '<p>Votre panier est vide.</p><a class="pill black" href="#boutique" data-shop-link>Voir la boutique</a>');
 }
 
@@ -1664,6 +1692,8 @@ zoomStage.addEventListener('touchmove', event => { if (zoomStage.classList.conta
 zoomDialog.querySelector('.zoom-close').addEventListener('click', () => zoomDialog.close());
 zoomDialog.addEventListener('click', event => { if (event.target === zoomDialog || event.target.classList.contains('zoom-wrap')) zoomDialog.close(); });
 document.addEventListener('click', event => {
+  const pay = event.target.closest('[data-checkout]');
+  if (pay) { event.stopPropagation(); startCheckout(pay); return; }
   const side = event.target.closest('[data-side-toggle]');
   if (side) {
     event.stopPropagation();
@@ -1692,6 +1722,16 @@ document.addEventListener('click', event => {
     openZoom(img && img.src, img && img.alt);
   }
 }, true);
+
+if (checkoutResult) {
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (checkoutResult === 'ok') {
+    cart = []; saveCart();
+    showDialog('Merci pour votre commande !', '<p>Votre paiement est confirmé. Vous allez recevoir un reçu par e-mail.</p><p>Chaque tee est imprimé à la commande en France : expédition sous 2 à 3 semaines.</p><p>Une question ? <a href="mailto:contact@leteemarseillais.fr">contact@leteemarseillais.fr</a></p>');
+  } else if (checkoutResult === 'annulee' && cart.length) {
+    showCart();
+  }
+}
 </script>
 </body>
 </html>

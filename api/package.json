@@ -1,0 +1,10 @@
+{
+  "name": "le-tee-marseillais-paiement",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur de paiement Stripe Checkout pour leteemarseillais.fr",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "stripe": "^17.0.0" }
+}

@@ -1,0 +1,184 @@
+{
+ "descartes": {
+  "title": "Je pense, donc je mange",
+  "colors": [
+   "Écru",
+   "Blanc",
+   "Sable",
+   "Noir"
+  ]
+ },
+ "sartre": {
+  "title": "L’enfer, c’est le régime",
+  "colors": [
+   "Blanc",
+   "Écru",
+   "Rose pastel",
+   "Noir"
+  ]
+ },
+ "cesar": {
+  "title": "Veni, vidi, miam",
+  "colors": [
+   "Sable",
+   "Écru",
+   "Blanc",
+   "Noir"
+  ]
+ },
+ "louis-xv": {
+  "title": "Après moi, le dessert",
+  "colors": [
+   "Écru",
+   "Blanc",
+   "Sable",
+   "Noir"
+  ]
+ },
+ "henri-iv": {
+  "title": "Paris vaut bien un croissant",
+  "colors": [
+   "Sable",
+   "Écru",
+   "Rose pastel",
+   "Noir"
+  ]
+ },
+ "nietzsche": {
+  "title": "Ce qui ne me tue pas me donne faim",
+  "colors": [
+   "Blanc",
+   "Écru",
+   "Sable",
+   "Noir"
+  ]
+ },
+ "armstrong": {
+  "title": "Un grand pas vers le frigo",
+  "colors": [
+   "Écru",
+   "Blanc",
+   "Sable",
+   "Noir"
+  ]
+ },
+ "archimede": {
+  "title": "Eurêka ! Il reste du fromage",
+  "colors": [
+   "Sable",
+   "Écru",
+   "Blanc",
+   "Noir"
+  ]
+ },
+ "neko": {
+  "title": "Neko Rōnin",
+  "colors": [
+   "Noir",
+   "Bleu nuit",
+   "Bordeaux"
+  ]
+ },
+ "aujourdhui": {
+  "title": "Pas aujourd’hui",
+  "colors": [
+   "Écru",
+   "Blanc",
+   "Noir"
+  ]
+ },
+ "ramen": {
+  "title": "Tokyo Ramen Club",
+  "colors": [
+   "Sable",
+   "Écru",
+   "Blanc"
+  ]
+ },
+ "nami": {
+  "title": "Nami",
+  "colors": [
+   "Écru",
+   "Sable",
+   "Bleu ciel"
+  ]
+ },
+ "onigiri": {
+  "title": "Onigiri Gang",
+  "colors": [
+   "Rose pastel",
+   "Écru",
+   "Menthe"
+  ]
+ },
+ "player": {
+  "title": "Mes années 90",
+  "colors": [
+   "Bleu nuit",
+   "Noir",
+   "Prune"
+  ]
+ },
+ "mortelune": {
+  "title": "Mortelune",
+  "colors": [
+   "Noir",
+   "Prune",
+   "Anthracite"
+  ]
+ },
+ "fatigue": {
+  "title": "Fatigué, mais stylé",
+  "colors": [
+   "Noir",
+   "Marine",
+   "Prune",
+   "Anthracite"
+  ]
+ },
+ "marseille": {
+  "title": "Marseille, partout chez nous",
+  "colors": [
+   "Jaune sable"
+  ]
+ },
+ "toutdroit": {
+  "title": "Tout droit jusqu’à la mer",
+  "colors": [
+   "Bleu délavé"
+  ]
+ },
+ "bonnemere": {
+  "title": "La Bonne Mère",
+  "colors": [
+   "Noir"
+  ]
+ },
+ "phocea": {
+  "title": "Phocea XIII",
+  "colors": [
+   "Noir",
+   "Blanc"
+  ]
+ },
+ "lesud": {
+  "title": "Le Sud, même à l’ombre",
+  "colors": [
+   "Beige"
+  ]
+ },
+ "paspro": {
+  "title": "Pas pro, mais motivé",
+  "colors": [
+   "Noir",
+   "Bleu nuit",
+   "Blanc"
+  ]
+ },
+ "beton": {
+  "title": "Le béton fleurit aussi",
+  "colors": [
+   "Noir délavé"
+  ]
+ }
+}
